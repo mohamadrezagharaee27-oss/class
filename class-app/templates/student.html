@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ورود به کلاس | Class</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="topbar">
+  <div class="brand"><span class="logo-badge">C</span> Class</div>
+  <div style="display:flex; align-items:center; gap:10px;">
+    <span class="timer-pill" id="peopleCountPill">0 نفر آنلاین</span>
+    <button id="themeToggleBtn" class="theme-toggle" onclick="toggleTheme()"></button>
+  </div>
+</div>
+
+<div class="room-wrap">
+  <!-- استیج ویدیو -->
+  <div class="stage">
+    <div class="stage-topbar">
+      <div class="stage-title">
+        <h2 id="classTitleText">در حال اتصال...</h2>
+      </div>
+      <div class="reaction-bar">
+        <button onclick="sendReaction('👍')">👍</button>
+        <button onclick="sendReaction('❤️')">❤️</button>
+        <button onclick="sendReaction('😂')">😂</button>
+        <button onclick="sendReaction('🎉')">🎉</button>
+      </div>
+    </div>
+
+    <div class="video-box" id="videoBox">
+      <video id="remoteVideo" autoplay playsinline class="hidden"></video>
+      <div class="video-placeholder" id="videoPlaceholder">
+        <span class="big-emoji">⏳</span>
+        در انتظار شروع پخش زنده توسط معلم...
+      </div>
+
+      <!-- پوشش ورود -->
+      <div class="join-overlay" id="joinOverlay">
+        <div class="join-box">
+          <div class="icon-circle" style="margin:0 auto 16px;">🧑‍💻</div>
+          <div class="spinner" id="joinSpinner"></div>
+          <p id="joinStatusText">در حال اتصال به کلاس...</p>
+          <div id="joinErrorBox" class="hidden">
+            <p class="error-text show" id="joinErrorText"></p>
+            <a class="btn btn-outline btn-block" href="/">بازگشت به صفحه اصلی</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="controls-bar">
+      <button class="toggle-btn" id="handBtn" onclick="toggleHand()" title="بلند کردن دست">✋</button>
+      <div style="flex:1"></div>
+      <button class="btn btn-danger" onclick="leaveClass()">خروج از کلاس</button>
+    </div>
+  </div>
+
+  <!-- سایدبار چت -->
+  <div class="sidebar">
+    <div class="panel" style="flex:1; min-height:0;">
+      <div class="panel-header">گفتگوی زنده</div>
+      <div class="chat-messages" id="chatMessages"></div>
+      <div class="chat-disabled-note hidden" id="chatDisabledNote">💬 ارسال پیام توسط معلم موقتاً غیرفعال شده است.</div>
+      <div class="chat-input-row" id="chatInputRow">
+        <input class="form-control" id="chatInput" placeholder="پیام خود را بنویسید..." onkeydown="if(event.key==='Enter') sendChatMessage()">
+        <button class="btn btn-primary btn-icon" onclick="sendChatMessage()">➤</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+<script src="{{ url_for('static', filename='js/theme.js') }}"></script>
+<script src="{{ url_for('static', filename='js/common.js') }}"></script>
+<script>
+  window.CLASS_ID = "{{ class_id }}";
+</script>
+<script src="{{ url_for('static', filename='js/student.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>کلاس معلم | Class</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="topbar">
+  <div class="brand"><span class="logo-badge">C</span> Class</div>
+  <div style="display:flex; align-items:center; gap:10px;">
+    <span class="timer-pill" id="classTimer">۰۰:۰۰</span>
+    <button id="themeToggleBtn" class="theme-toggle" onclick="toggleTheme()"></button>
+  </div>
+</div>
+
+<div class="room-wrap">
+  <!-- استیج ویدیو -->
+  <div class="stage">
+    <div class="stage-topbar">
+      <div class="stage-title">
+        <h2 id="classTitleText">در حال بارگذاری...</h2>
+        <span class="badge live">🔴 پخش زنده</span>
+        <span class="badge" id="visibilityBadge">🌐 عمومی</span>
+        <span class="badge locked hidden" id="lockedBadge">🔒 قفل</span>
+      </div>
+      <div class="reaction-bar">
+        <button onclick="sendReaction('👍')">👍</button>
+        <button onclick="sendReaction('❤️')">❤️</button>
+        <button onclick="sendReaction('😂')">😂</button>
+        <button onclick="sendReaction('🎉')">🎉</button>
+      </div>
+    </div>
+
+    <div class="video-box" id="videoBox">
+      <video id="localVideo" autoplay muted playsinline class="hidden"></video>
+      <div class="video-placeholder" id="videoPlaceholder">
+        <span class="big-emoji">📷</span>
+        دوربین خاموش است. برای شروع پخش زنده روی «شروع دوربین» بزنید.
+      </div>
+    </div>
+
+    <div class="controls-bar">
+      <button class="btn btn-primary" id="startCamBtn" onclick="startCamera()">🎥 شروع دوربین</button>
+      <button class="toggle-btn hidden" id="micBtn" onclick="toggleMic()" title="قطع/وصل میکروفون">🎤</button>
+      <button class="toggle-btn hidden" id="camBtn" onclick="toggleCam()" title="قطع/وصل دوربین">📷</button>
+      <button class="btn btn-outline hidden" id="screenBtn" onclick="toggleScreenShare()">🖥️ اشتراک صفحه</button>
+      <button class="btn btn-outline hidden" id="stopCamBtn" onclick="stopCamera()">⏹️ توقف پخش</button>
+      <div style="flex:1"></div>
+      <button class="btn btn-danger" onclick="confirmEndClass()">پایان کلاس</button>
+    </div>
+  </div>
+
+  <!-- سایدبار -->
+  <div class="sidebar">
+    <!-- پنل کد کلاس و تنظیمات -->
+    <div class="panel">
+      <div class="panel-header">تنظیمات کلاس</div>
+      <div class="class-link-box">
+        <span>کد کلاس:</span>
+        <code id="classCodeText">------</code>
+        <button class="btn btn-sm btn-outline" onclick="copyClassLink()">کپی لینک</button>
+      </div>
+      <div class="settings-list">
+        <div class="setting-row">
+          <span>💬 اجازه ارسال پیام به دانش‌آموزان</span>
+          <label class="switch">
+            <input type="checkbox" id="chatEnabledToggle" checked onchange="onToggleChatEnabled()">
+            <span class="slider"></span>
+          </label>
+        </div>
+        <div class="setting-row">
+          <span>🔒 قفل ورود اعضای جدید</span>
+          <label class="switch">
+            <input type="checkbox" id="lockClassToggle" onchange="onToggleLockClass()">
+            <span class="slider"></span>
+          </label>
+        </div>
+        <button class="btn btn-outline btn-sm" onclick="clearChat()">🗑️ پاک‌کردن کل گفتگو</button>
+      </div>
+    </div>
+
+    <!-- پنل تب‌دار: چت / شرکت‌کنندگان -->
+    <div class="panel" style="flex:1; min-height:0;">
+      <div class="panel-header">
+        <div class="tabs">
+          <button class="tab-btn active" id="tabChatBtn" onclick="switchTab('chat')">گفتگو</button>
+          <button class="tab-btn" id="tabPeopleBtn" onclick="switchTab('people')">شرکت‌کنندگان <span id="peopleCountBadge">(0)</span></button>
+        </div>
+      </div>
+
+      <div class="tab-panel active" id="tabChat">
+        <div class="chat-messages" id="chatMessages"></div>
+        <div class="chat-input-row">
+          <input class="form-control" id="chatInput" placeholder="پیامی به عنوان معلم بنویسید..." onkeydown="if(event.key==='Enter') sendChatMessage()">
+          <button class="btn btn-primary btn-icon" onclick="sendChatMessage()">➤</button>
+        </div>
+      </div>
+
+      <div class="tab-panel" id="tabPeople">
+        <div class="participants-list" id="participantsList"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+<script src="{{ url_for('static', filename='js/theme.js') }}"></script>
+<script src="{{ url_for('static', filename='js/common.js') }}"></script>
+<script>
+  window.CLASS_ID = "{{ class_id }}";
+</script>
+<script src="{{ url_for('static', filename='js/teacher.js') }}"></script>
+</body>
+</html>

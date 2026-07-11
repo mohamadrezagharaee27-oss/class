@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Class | کلاس آنلاین زنده</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="topbar">
+  <div class="brand"><span class="logo-badge">C</span> Class</div>
+  <button id="themeToggleBtn" class="theme-toggle" onclick="toggleTheme()"></button>
+</div>
+
+<div class="hero">
+  <h1>کلاس آنلاین زنده، بدون نیاز به ثبت‌نام</h1>
+  <p>معلم در چند ثانیه یک کلاس زنده می‌سازد، دوربین خودش را پخش می‌کند و دانش‌آموزان با پیام زنده در کلاس مشارکت می‌کنند.</p>
+</div>
+
+<div class="cards-row">
+  <!-- کارت معلم -->
+  <div class="role-card">
+    <div class="icon-circle">🎓</div>
+    <h2>معلم هستم</h2>
+    <p>یک کلاس جدید بساز و بلافاصله پخش زنده را شروع کن.</p>
+    <button class="btn btn-primary btn-block" onclick="openCreateModal()">ساخت کلاس جدید</button>
+  </div>
+
+  <!-- کارت دانش‌آموز -->
+  <div class="role-card">
+    <div class="icon-circle">🧑‍💻</div>
+    <h2>دانش‌آموز هستم</h2>
+    <p>با کد کلاس (و رمز عبور در صورت خصوصی بودن) وارد کلاس شو.</p>
+    <form id="joinForm" onsubmit="return submitJoinForm(event)">
+      <div class="form-group">
+        <label>کد کلاس</label>
+        <input class="form-control" id="joinClassCode" placeholder="مثال: A1B2C3" maxlength="8" required style="text-transform:uppercase">
+      </div>
+      <div class="form-group">
+        <label>نام شما</label>
+        <input class="form-control" id="joinName" placeholder="نام و نام خانوادگی" maxlength="30" required>
+      </div>
+      <div class="form-group">
+        <label>رمز عبور (فقط برای کلاس خصوصی)</label>
+        <input class="form-control" id="joinPassword" type="password" placeholder="در صورت وجود وارد کنید">
+      </div>
+      <button class="btn btn-outline btn-block" type="submit">ورود به کلاس</button>
+    </form>
+  </div>
+</div>
+
+<div class="public-list-section">
+  <div class="section-title">
+    <h3>کلاس‌های عمومی فعال</h3>
+    <button class="btn btn-outline btn-sm" onclick="refreshPublicClasses()">🔄 بروزرسانی</button>
+  </div>
+  <div id="publicGrid" class="public-grid">
+    <div class="empty-state">در حال بارگذاری...</div>
+  </div>
+</div>
+
+<div class="footer-note">Class &middot; کلاس آنلاین زنده بدون نیاز به لاگین</div>
+
+<!-- مودال ساخت کلاس -->
+<div class="modal-overlay" id="createModal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeCreateModal()">✕</button>
+    <h3>ساخت کلاس جدید</h3>
+    <form id="createForm" onsubmit="return submitCreateForm(event)">
+      <div class="form-group">
+        <label>نام شما (معلم)</label>
+        <input class="form-control" id="teacherName" maxlength="30" placeholder="مثال: خانم احمدی" required>
+      </div>
+      <div class="form-group">
+        <label>عنوان کلاس</label>
+        <input class="form-control" id="classTitle" maxlength="50" placeholder="مثال: ریاضی پایه نهم" required>
+      </div>
+      <div class="form-group">
+        <label>نوع کلاس</label>
+        <div class="radio-row">
+          <div class="radio-pill active" id="pillPublic" onclick="selectClassType(true)">🌐 عمومی</div>
+          <div class="radio-pill" id="pillPrivate" onclick="selectClassType(false)">🔒 خصوصی</div>
+        </div>
+      </div>
+      <div class="form-group hidden" id="passwordGroup">
+        <label>رمز عبور کلاس</label>
+        <input class="form-control" id="classPassword" placeholder="رمز عبور برای ورود دانش‌آموزان">
+      </div>
+      <div class="error-text" id="createError"></div>
+      <button class="btn btn-primary btn-block" type="submit" style="margin-top:8px;">ساخت و شروع کلاس</button>
+    </form>
+  </div>
+</div>
+
+<script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+<script src="{{ url_for('static', filename='js/theme.js') }}"></script>
+<script src="{{ url_for('static', filename='js/common.js') }}"></script>
+<script src="{{ url_for('static', filename='js/home.js') }}"></script>
+</body>
+</html>
