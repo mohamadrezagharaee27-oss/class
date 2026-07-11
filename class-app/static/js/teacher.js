@@ -15,6 +15,10 @@ if (!teacherToken) {
   window.location.href = "/";
 }
 
+socket.on("connect_error", () => {
+  showToast("⚠️ اتصال به سرور قطع شده. در حال تلاش مجدد...", 4000);
+});
+
 socket.on("connect", () => {
   socket.emit("restore_teacher", { class_id: CLASS_ID, token: teacherToken });
 });

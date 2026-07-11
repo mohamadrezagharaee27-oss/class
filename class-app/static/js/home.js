@@ -1,6 +1,10 @@
 const socket = io();
 let isPublicSelected = true;
 
+socket.on("connect_error", () => {
+  showToast("⚠️ اتصال به سرور برقرار نشد. اتصال اینترنت یا آدرس سایت را بررسی کنید.", 5000);
+});
+
 // ---------- مودال ساخت کلاس ----------
 function openCreateModal() {
   document.getElementById("createModal").classList.add("open");

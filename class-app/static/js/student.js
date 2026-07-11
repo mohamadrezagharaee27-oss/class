@@ -14,6 +14,10 @@ if (!studentName || !studentName.trim()) {
   studentName = prompt("نام شما برای ورود به کلاس:") || "دانش‌آموز";
 }
 
+socket.on("connect_error", () => {
+  showToast("⚠️ اتصال به سرور قطع شده. در حال تلاش مجدد...", 4000);
+});
+
 socket.on("connect", () => {
   socket.emit("join_class", { class_id: CLASS_ID, name: studentName, password: studentPassword });
 });
