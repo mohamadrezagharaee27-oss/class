@@ -21,7 +21,7 @@ app.config["SECRET_KEY"] = os.environ.get("SECRET_KEY", "class-app-dev-secret")
 socketio = SocketIO(
     app,
     cors_allowed_origins="*",
-    async_mode="eventlet",
+    async_mode="threading",
     ping_timeout=25,
     ping_interval=10,
 )
